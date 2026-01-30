@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>welcome</title>
+<style>
+            @import url(https://fonts.googleapis.com/css?family=Press+Start+2P);
+:root {
+    --crt-red: #ff1a1a;
+    --crt-dark: #050000;
+    --crt-mid: #1a0000;
+    --panel: rgba(0,0,0,0.3);
+    --border:  #B0FDFF;
+    --text: #B0FDFF;
+   
+}
+
+* {
+                background: #00000c;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+            font-family: 'Press Start 2P', sans-serif;
+                color: var(--text);
+    user-select: none;
+}
+
+
+
+body {
+}
+
+.wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    padding: 40px;
+    position: relative;
+}
+
+/* Search container */
+.search-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* Input */
+.search-container input[type="text"] {
+    padding: 12px;
+    border: 2px solid var(--border);
+    background-color: var(--panel);
+    width: 350px;
+    outline: none;
+    font-size: 18px;
+}
+
+/* Placeholder */
+.search-container input::placeholder {
+    color: var(--dim);
+}
+
+/* Button */
+.search-container button {
+    padding: 12px;
+    border: 2px solid var(--border);
+    background-color: var(--panel);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+
+
+/* Engine list */
+.engines-box {
+    width: 240px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Engine name display */
+.current-engine {
+    text-align: center;
+    color: var(--crt-red);
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+/* Engine buttons */
+.engine-option {
+    padding: 10px;
+    border: 2px solid var(--border);
+    background-color: transparent;
+    cursor: pointer;
+    transition: background-color 0.15s;
+    text-align: center;
+
+}
+
+.engine-option:hover {
+  
+}
+
+.engine-option.active {
+color:red;
+
+    font-weight: bold;
+  
+}
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+    <div class="search-container">
+        <form id="searchForm">
+            <input type="text" id="searchQuery" placeholder="SEARCH..." required>
+            <button type="submit">EXECUTE</button>
+        </form>
+    </div>
+
+    <div class="engines-box">
+        <div class="current-engine">ENGINE: <span id="currentEngine">Google</span></div>
+
+        <div class="engine-option active" data-value="google">Google</div>
+        <div class="engine-option" data-value="archive">Archive.org</div>
+        <div class="engine-option" data-value="duckduckgo">DuckDuckGo</div>
+        <div class="engine-option" data-value="youtube">YouTube</div>
+        <div class="engine-option" data-value="brave">Brave Search</div>
+        <div class="engine-option" data-value="amazon">Amazon UK</div>
+        <div class="engine-option" data-value="pixabay">Pixabay</div>
+    </div>
+</div>
+
+<script>
+let selectedEngine = "google";
+const engineOptions = document.querySelectorAll(".engine-option");
+const currentEngineDisplay = document.getElementById("currentEngine");
+
+engineOptions.forEach(option => {
+    option.addEventListener("click", () => {
+        selectedEngine = option.dataset.value;
+        currentEngineDisplay.textContent = option.textContent;
+        engineOptions.forEach(o => o.classList.remove("active"));
+        option.classList.add("active");
+    });
+});
+
+document.getElementById("searchForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    const query = document.getElementById("searchQuery").value.trim();
+    if (!query) return;
+
+    let url = "";
+    switch (selectedEngine) {
+        case "google": url = `https://www.google.com/search?q=${encodeURIComponent(query)}`; break;
+        case "archive": url = `https://web.archive.org/web/*/${encodeURIComponent(query)}`; break;
+        case "duckduckgo": url = `https://duckduckgo.com/?q=${encodeURIComponent(query)}`; break;
+        case "youtube": url = `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`; break;
+        case "brave": url = `https://search.brave.com/search?q=${encodeURIComponent(query)}`; break;
+        case "amazon": url = `https://www.amazon.co.uk/s?k=${encodeURIComponent(query)}`; break;
+        case "pixabay": url = `https://pixabay.com/images/search/${encodeURIComponent(query)}`; break;
+    }
+    window.open(url, "_self");
+});
+</script>
+
+</body>
+</html>

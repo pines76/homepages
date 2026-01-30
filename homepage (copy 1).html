@@ -1,0 +1,29 @@
+<!DOCTYPE html> 
+<html lang="en">
+   <head>
+      <meta charset="UTF-8" />
+      <title>Homepage</title>
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+      <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+      <style> :root { --bg-dark: #0c050c; --bg-light: #180a18; --text: #ff00c8; --panel: rgba(0, 0, 0, 0.25); --border: #5d0050; } * { font-family: "Press Start 2P", monospace; color: var(--text); user-select: none; font-size: 0.9em; box-sizing: border-box; margin: 0; padding: 0; text-shadow: 0 0 4px #ff00c8, 0 0 8px #ff00c8, 0 0 14px #ff0080; } html, body { height: 100%; width: 100%; background: radial-gradient(circle at center, var(--bg-light), var(--bg-dark) 90%); overflow: hidden; position: relative; animation: screenFlicker 3s infinite; } @keyframes screenFlicker { 0%, 100% { opacity: 1; } 45% { opacity: 0.96; } 48% { opacity: 0.90; } 52% { opacity: 0.97; } 70% { opacity: 0.94; } } /* CRT scanlines */ body::before { content: ""; position: absolute; top: 0; left: 0; height: 100%; width: 100%; pointer-events: none; background: repeating-linear-gradient( to bottom, rgba(255, 0, 204, 0.07) 0px, rgba(255, 0, 204, 0.07) 1px, rgba(0, 0, 0, 0) 3px ); z-index: 2; } /* CRT curvature */ body::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3; background: radial-gradient(circle at center, transparent 40%, rgba(0,0,0,0.35) 100%); mix-blend-mode: overlay; } .wrapper { display: flex; justify-content: space-between; align-items: center; height: 100%; padding: 20px; position: relative; z-index: 5; transform: perspective(900px) translateZ(0) scale(1.02); } .search-container { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: auto; padding: 20px; } .search-form { display: flex; align-items: center; gap: 10px; } .search-container input[type="text"] { padding: 12px; border: 2px solid var(--border); background-color: var(--panel); width: 260px; outline: none; font-size: 0.9em; } .search-container input::placeholder { color: #ff00c8; opacity: 0.6; } .search-container button { padding: 12px; border: 2px solid var(--border); background-color: var(--panel); cursor: pointer; font-size: 0.9em; transition: background 0.2s; } .search-container button:hover { background-color: #ff00c8; color: #000000; text-shadow: none; } .engines-box { width: 240px; padding: 15px; display: flex; flex-direction: column; gap: 12px; } .engine-option { padding: 12px; text-align: center; border: 1px solid var(--border); cursor: pointer; background-color: rgba(0, 0, 0, 0.15); } .engine-option:hover { background-color: #ff00c8; color: #000000; text-shadow: none; } .engine-option.active { background-color: #ff00c8; color: #000000; font-weight: bold; text-shadow: none; } .current-engine { margin-bottom: 10px; font-weight: bold; text-align: center; color: #ff00c8; } </style>
+   </head>
+   <body>
+      <div class="wrapper">
+         <div class="search-container">
+            <form id="searchForm" class="search-form" autocomplete="off"> <input type="text" id="searchQuery" placeholder="Search..." required /> <button type="submit">Search</button> </form>
+         </div>
+         <div class="engines-box">
+            <div class="current-engine">Engine: <span id="currentEngine">Google</span></div>
+            <div class="engine-option active" data-value="google">Google</div>
+            <div class="engine-option" data-value="archive">Archive.org</div>
+            <div class="engine-option" data-value="duckduckgo">DuckDuckGo</div>
+            <div class="engine-option" data-value="youtube">YouTube</div>
+            <div class="engine-option" data-value="brave">Brave Search</div>
+            <div class="engine-option" data-value="amazon">Amazon UK</div>
+            <div class="engine-option" data-value="pixabay">Pixabay</div>
+         </div>
+      </div>
+      <script> let selectedEngine = "google"; const engineOptions = document.querySelectorAll(".engine-option"); const currentEngineDisplay = document.getElementById("currentEngine"); engineOptions.forEach(option => { option.addEventListener("click", () => { selectedEngine = option.dataset.value; currentEngineDisplay.textContent = option.textContent; engineOptions.forEach(o => o.classList.remove("active")); option.classList.add("active"); }); }); document.getElementById("searchForm").addEventListener("submit", function(event) { event.preventDefault(); const query = document.getElementById("searchQuery").value.trim(); if (query === "") return; let url = ""; switch (selectedEngine) { case "google": url = `https://www.google.com/search?q=${encodeURIComponent(query)}`; break; case "archive": url = `https://web.archive.org/web/*/${encodeURIComponent(query)}`; break; case "duckduckgo": url = `https://duckduckgo.com/?q=${encodeURIComponent(query)}`; break; case "youtube": url = `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`; break; case "brave": url = `https://search.brave.com/search?q=${encodeURIComponent(query)}`; break; case "amazon": url = `https://www.amazon.co.uk/s?k=${encodeURIComponent(query)}`; break; case "pixabay": url = `https://pixabay.com/images/search/${encodeURIComponent(query)}`; break; } window.open(url, "_self"); }); </script> 
+   </body>
+</html>
